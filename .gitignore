@@ -1,0 +1,21 @@
+# Virtual environment
+airflow_venv/
+
+# Airflow metadata & logs
+*.db
+*.log
+logs/
+airflow.cfg
+webserver_config.py
+standalone_admin_password.txt
+
+# GCP Keys / Secrets
+*.json
+
+# Data directory (optional: exclude raw CSVs if large)
+data/*.csv
+
+# Python cache
+__pycache__/
+*.pyc
+.DS_Store
