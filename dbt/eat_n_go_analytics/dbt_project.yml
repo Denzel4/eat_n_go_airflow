@@ -1,0 +1,40 @@
+name: 'eat_n_go_analytics'
+version: '1.0.0'
+
+profile: 'eat_n_go_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  eat_n_go_analytics:
+
+    staging:
+      eat_n_go:
+        +materialized: view
+
+    intermediate:
+      eat_n_go:
+        +materialized: view
+
+    marts:
+      eat_n_go:
+
+        +materialized: table
+
+        dimensions:
+          +materialized: table
+
+        facts:
+          +materialized: table
+
+        reporting:
+          +materialized: table

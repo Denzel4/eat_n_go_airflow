@@ -1,0 +1,38 @@
+version: 2
+
+models:
+
+  - name: stg_orders
+    description: Cleaned order transactions.
+
+    columns:
+
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: store_id
+        tests:
+          - not_null
+
+      - name: order_ts
+        tests:
+          - not_null
+
+      - name: total_amount_ngn
+        tests:
+          - not_null
+
+      - name: channel
+        tests:
+          - not_null
+
+      - name: payment_method
+        tests:
+          - not_null

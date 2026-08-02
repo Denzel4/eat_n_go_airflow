@@ -1,0 +1,123 @@
+version: 2
+
+models:
+
+  - name: fct_orders
+    description: >
+      Fact table containing one record per order.
+
+    columns:
+
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+
+      - name: store_id
+
+      - name: total_amount_ngn
+
+  - name: fct_order_items
+    description: >
+      Fact table containing one record per product within an order.
+
+    columns:
+
+      - name: order_id
+      - name: product_id
+      - name: quantity
+      - name: line_total_ngn
+  - name: mart_sales_performance
+    description: Weekly sales performance by store and channel.
+
+    columns:
+
+      - name: revenue
+        tests:
+          - not_null
+
+      - name: total_orders
+        tests:
+          - not_null
+
+      - name: average_order_value
+
+  - name: mart_product_performance
+    description: Product and category sales analysis.
+
+    columns:
+
+      - name: revenue
+
+      - name: units_sold
+
+      - name: revenue_rank
+
+      - name: quantity_rank
+
+  - name: mart_promotion_performance
+    description: Promo code and discount effectiveness.
+
+    columns:
+
+      - name: promo_code
+
+      - name: revenue
+
+      - name: average_discount
+
+      - name: average_order_value
+
+      - name: average_items
+
+  - name: mart_delivery_performance
+    description: Delivery SLA performance by store and city.
+
+    columns:
+
+      - name: sla_percentage
+
+      - name: average_delay
+
+      - name: late_orders
+
+  - name: mart_customer_behaviour
+    description: Customer behavioural KPIs.
+
+    columns:
+
+      - name: customers
+
+      - name: repeat_rate
+
+      - name: average_customer_value
+
+      - name: average_order_value
+
+  - name: mart_forecast_input
+    description: Weekly historical order counts used as input for forecasting.
+
+    columns:
+
+      - name: weekly_orders
+
+      - name: weekly_revenue
+  - name: mart_executive_dashboard
+    description: >
+      Executive-ready semantic layer powering dashboard KPIs.
+
+    columns:
+
+      - name: revenue
+
+      - name: orders
+
+      - name: average_order_value
+
+      - name: promo_order_percentage
+
+      - name: sla_percentage
+
+      - name: average_delay_minutes

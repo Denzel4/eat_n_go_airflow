@@ -1,0 +1,111 @@
+version: 2
+
+models:
+
+  - name: int_orders_enriched
+    description: >
+      Enriched order-level dataset combining orders with customer, store and
+      delivery information. Grain is one row per order.
+
+    columns:
+
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Customer placing the order.
+        tests:
+          - not_null
+
+      - name: store_id
+        description: Store fulfilling the order.
+        tests:
+          - not_null
+
+      - name: total_amount_ngn
+
+      - name: subtotal_ngn
+
+      - name: discount_ngn
+
+      - name: delay_minutes
+      - name: is_delivered_within_sla
+        tests:
+          - not_null
+
+      - name: is_promo_order
+        tests:
+          - not_null
+
+  - name: int_order_items_enriched
+    description: >
+      Enriched order item dataset joined to product information.
+      Grain is one row per product per order.
+
+    columns:
+
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: product_id
+
+      - name: quantity
+
+      - name: unit_price_ngn
+
+      - name: line_total_ngn
+
+  - name: int_customer_metrics
+    description: Customer-level behavioural metrics.
+
+    columns:
+
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+      - name: total_orders
+
+      - name: lifetime_revenue
+
+      - name: average_order_value
+  - name: int_store_metrics
+    description: Store-level operational and sales metrics.
+
+    columns:
+
+      - name: store_id
+        tests:
+          - unique
+          - not_null
+
+      - name: revenue
+
+
+      - name: total_orders
+
+      - name: sla_percentage
+        description: Percentage of deliveries meeting SLA.
+
+  - name: int_product_metrics
+    description: Product-level sales performance metrics.
+
+    columns:
+
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+      - name: units_sold
+
+      - name: revenue
+
+      - name: revenue_rank
+
+      - name: quantity_rank

@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: eat_n_go_raw
+    database: eat-n-go-raw
+    schema: nairobi_raw
+    tables:
+      - name: customers
+      - name: orders
+      - name: stores
+      - name: products
+      - name: deliveries
+      - name: order_items
